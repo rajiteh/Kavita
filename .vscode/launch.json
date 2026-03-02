@@ -1,15 +1,44 @@
 {
-  // Use IntelliSense to learn about possible attributes.
-  // Hover to view descriptions of existing attributes.
-  // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
   "version": "0.2.0",
   "configurations": [
     {
-      "type": "pwa-chrome",
+      "name": "API (Debug)",
+      "type": "coreclr",
       "request": "launch",
-      "name": "Launch Chrome against localhost",
-      "url": "http://localhost:5000",
-      "webRoot": "${workspaceFolder}"
+      "preLaunchTask": "build-api",
+      "program": "${workspaceFolder}/API/bin/Debug/net10.0/API.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/API",
+      "stopAtEntry": false,
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "sourceFileMap": {
+        "/Views": "${workspaceFolder}/Views"
+      },
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "API (Attach)",
+      "type": "coreclr",
+      "request": "attach",
+      "processName": "API"
+    },
+    {
+      "name": "Launch Chrome (UI)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:4200",
+      "webRoot": "${workspaceFolder}/UI/Web/src"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "API + Chrome",
+      "configurations": [
+        "API (Debug)",
+        "Launch Chrome (UI)"
+      ]
     }
   ]
 }
